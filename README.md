@@ -1,73 +1,55 @@
-# React + TypeScript + Vite
+# Pradeep Kumar | Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+My personal portfolio, designed like a Windows 95 desktop that runs in the browser.
+Visitors open icons, move windows around and use a working terminal to learn about me and my work.
 
-Currently, two official plugins are available:
+## What the website shows
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+| Window | What is inside |
+| --- | --- |
+| About Me | Who I am, my education and the role I am looking for |
+| Projects | My projects, the technologies behind them and links to code |
+| Skills | Programming languages, web technologies and core concepts |
+| Internships | My internship experience |
+| Resume | A plain-text resume and a PDF download |
+| Contact | A form that prepares an email to me in Gmail or a mail app |
+| Terminal | A DOS-style command line; type `help` to start |
 
-## React Compiler
+There is also a boot screen, a Start menu, a Recycle Bin and balloons to pop.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Features
 
-## Expanding the ESLint configuration
+- Windows that can be dragged, resized, minimized and maximized
+- Full-screen windows and single-tap icons on phones
+- Pixel-art icons drawn in code as SVG
+- No backend: the site is fully static
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Built with
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+- **React 19** and **TypeScript** for the interface
+- **Vite** for development and builds
+- **CSS** written by hand for the Windows 95 look
+- **VT323** and **IBM Plex Mono** fonts
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+## Run it locally
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+Requires Node.js 20.19 or newer.
+
+```bash
+npm install
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+Then open http://localhost:3000. To create a production build in `dist`, run `npm run build`.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## Where things are
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+- `src/os/data.ts`: all the content (profile, projects, skills, internships, resume text)
+- `src/os/`: the desktop, taskbar, windows and boot screen
+- `src/apps/`: the contents of each window
+- `public/`: resume PDF, photo, fonts and icons
+
+## Contact
+
+- GitHub: [praddy0506](https://github.com/praddy0506)
+- LinkedIn: [m-pradeepkumar1](https://www.linkedin.com/in/m-pradeepkumar1)
