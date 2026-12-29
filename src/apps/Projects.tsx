@@ -6,13 +6,13 @@ export default function Projects() {
 
   return (
     <>
-      <div className="app-content" style={{ paddingBottom: 4 }}>
+      <div className="app-content" style={{ paddingBottom: 4, flex: '0 0 auto' }}>
         <h2>Projects</h2>
         <p style={{ fontSize: 13, color: '#333', marginBottom: 6 }}>
           Selected work, 2023 — 2026. Click a row for the case file.
         </p>
       </div>
-      <div style={{ overflowY: 'auto', flex: '1 1 auto' }}>
+      <div style={{ overflowY: 'auto', flex: '1 1 auto', minHeight: 0 }}>
         {PROJECTS.map((p) => (
           <div key={p.id}>
             <button

@@ -549,6 +549,11 @@ button {
 
 /* generic app content */
 .app-content {
+  /* fills the window and scrolls when the content is taller */
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
   padding: 14px;
   user-select: text;
   cursor: default;
