@@ -68,25 +68,23 @@ export default function Contact() {
     }
   };
 
-  const send = (via: Via) => {
+  // Real links rather than window.open, which browsers can block without a word.
+  const subjectParam = encodeURIComponent(subjectText());
+  const bodyParam = encodeURIComponent(fullMessage());
+  const sendHref: Record<Via, string> = {
+    gmail: `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(PROFILE.email)}&su=${subjectParam}&body=${bodyParam}`,
+    app: `mailto:${PROFILE.email}?subject=${subjectParam}&body=${bodyParam}`,
+  };
+
+  const onSendLink = (ev: React.MouseEvent, via: Via) => {
     const e = validate();
     setErrors(e);
+    setMsgCopied(false);
     if (Object.keys(e).length > 0) {
+      ev.preventDefault();
       setSent(null);
       return;
     }
-    const subject = encodeURIComponent(subjectText());
-    const body = encodeURIComponent(fullMessage());
-    if (via === 'gmail') {
-      window.open(
-        `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(PROFILE.email)}&su=${subject}&body=${body}`,
-        '_blank',
-        'noopener,noreferrer',
-      );
-    } else {
-      window.location.href = `mailto:${PROFILE.email}?subject=${subject}&body=${body}`;
-    }
-    setMsgCopied(false);
     setSent(via);
   };
 
@@ -109,8 +107,7 @@ export default function Contact() {
     }
   };
 
-  const primary: Via = PREFERS_MAIL_APP ? 'app' : 'gmail';
-  const secondary: Via = PREFERS_MAIL_APP ? 'gmail' : 'app';
+  const order: Via[] = PREFERS_MAIL_APP ? ['app', 'gmail'] : ['gmail', 'app'];
   const hasDirect = WEB3FORMS_KEY !== '';
   const showLinks = !hasDirect || direct === 'failed';
   const sendLabel = { gmail: 'Send with Gmail', app: 'Send with mail app' };
@@ -131,7 +128,7 @@ export default function Contact() {
           </button>
         </p>
         <hr className="app-hr" />
-        <form onSubmit={(ev) => { ev.preventDefault(); if (hasDirect) void sendDirect(); else send(primary); }} noValidate>
+        <form onSubmit={(ev) => { ev.preventDefault(); if (hasDirect) void sendDirect(); }} noValidate>
           <div className="form-row">
             <label htmlFor="ct-name">Your name</label>
             <input
@@ -172,20 +169,20 @@ export default function Contact() {
                 {direct === 'sending' ? 'Sending…' : direct === 'failed' ? 'Try again' : 'Send message'}
               </button>
             )}
-            {showLinks && (
-              <>
-                <button
-                  type={hasDirect ? 'button' : 'submit'}
-                  className={hasDirect ? 'btn95' : 'btn95 primary'}
-                  onClick={hasDirect ? () => send(primary) : undefined}
+            {showLinks &&
+              order.map((via, i) => (
+                <a
+                  key={via}
+                  className={i === 0 && !hasDirect ? 'btn95 primary' : 'btn95'}
+                  style={{ color: 'inherit', textDecoration: 'none' }}
+                  href={sendHref[via]}
+                  target={via === 'gmail' ? '_blank' : undefined}
+                  rel="noreferrer"
+                  onClick={(ev) => onSendLink(ev, via)}
                 >
-                  {sendLabel[primary]}
-                </button>
-                <button type="button" className="btn95" onClick={() => send(secondary)}>
-                  {sendLabel[secondary]}
-                </button>
-              </>
-            )}
+                  {sendLabel[via]}
+                </a>
+              ))}
             <button type="button" className="btn95" onClick={() => { setName(''); setEmail(''); setMessage(''); setErrors({}); setSent(null); setDirect('idle'); }} disabled={direct === 'sending'}>
               Reset
             </button>
