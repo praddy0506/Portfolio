@@ -30,11 +30,6 @@ export default function Experience() {
           </div>
         </div>
       </div>
-      <div className="statusbar">
-        <div className="sb-cell">{EXPERIENCE.length} </div>
-        <div className="sb-cell" style={{ flex: '0 0 110px' }}>
-        </div>
-      </div>
     </>
   );
 }
